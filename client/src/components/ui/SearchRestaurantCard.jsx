@@ -10,7 +10,7 @@ const SearchRestaurantCard = ({ restaurant, delay = 0 }) => {
       transition={{ duration: 0.3, delay }}
       className="glass-card overflow-hidden group flex flex-col md:flex-row mb-4 hover:border-primary-500/30 transition-colors"
     >
-      <div className="relative h-48 md:h-auto md:w-64 flex-shrink-0 overflow-hidden">
+      <div className="relative h-36 md:h-auto md:w-56 flex-shrink-0 overflow-hidden">
         <img
           src={restaurant.image}
           alt={restaurant.name}
@@ -24,10 +24,10 @@ const SearchRestaurantCard = ({ restaurant, delay = 0 }) => {
         )}
       </div>
 
-      <div className="p-5 flex flex-col flex-grow justify-center relative">
+      <div className="p-4 flex flex-col flex-grow justify-center relative">
         <div className="flex justify-between items-start mb-1">
           <div className="flex flex-col">
-            <h3 className="text-xl font-bold text-white group-hover:text-primary-400 transition-colors">{restaurant.name}</h3>
+            <h3 className="text-lg font-bold text-white group-hover:text-primary-400 transition-colors">{restaurant.name}</h3>
             <div className="flex items-center gap-2 mt-1">
               <div className="flex items-center gap-1 bg-white/10 px-2 py-1 rounded-lg text-sm font-bold w-max">
                 <FiStar className="text-yellow-400 fill-yellow-400" size={14} />
@@ -53,9 +53,9 @@ const SearchRestaurantCard = ({ restaurant, delay = 0 }) => {
           </div>
         </div>
 
-        <p className="text-gray-400 text-sm mb-3 truncate">{restaurant.cuisine.join(', ')}</p>
+        <p className="text-gray-400 text-sm mb-2 truncate">{restaurant.cuisine.join(', ')}</p>
 
-        <div className="flex flex-wrap items-center gap-4 text-sm text-gray-300 mb-4">
+        <div className="flex flex-wrap items-center gap-4 text-xs text-gray-300 mb-3">
           <div className="flex items-center gap-1">
             <FiClock className="text-primary-500" />
             <span>{restaurant.deliveryTime}</span>
@@ -75,9 +75,10 @@ const SearchRestaurantCard = ({ restaurant, delay = 0 }) => {
         {/* If this restaurant matched because of specific foods, highlight them */}
         {restaurant.matchType === 'food' && restaurant.matchedFoods?.length > 0 && (
           <div className="mt-2 bg-primary-900/20 border border-primary-500/20 rounded-xl p-3 flex justify-between items-center">
-            <div>
+            <div className="flex-1 mr-4">
               <p className="text-sm font-semibold text-primary-300">
-                Found {restaurant.matchedFoods.length} {restaurant.matchedFoods.length === 1 ? 'item' : 'items'} matching your search
+                Matches: {restaurant.matchedFoods.slice(0, 2).map(f => f.name).join(', ')}
+                {restaurant.matchedFoods.length > 2 && <span className="text-gray-400"> + {restaurant.matchedFoods.length - 2} more</span>}
               </p>
               <p className="text-xs text-gray-400 mt-1">Starting from <span className="text-white font-bold">₹{restaurant.startingPrice}</span></p>
             </div>

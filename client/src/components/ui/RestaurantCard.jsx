@@ -17,7 +17,7 @@ const RestaurantCard = ({ restaurant, delay = 0 }) => {
             </div>
           )}
           
-          <div className="relative h-40 md:h-48 overflow-hidden">
+          <div className="relative h-36 md:h-40 overflow-hidden">
             <img
               src={restaurant.image}
               alt={restaurant.name}
@@ -54,11 +54,11 @@ const RestaurantCard = ({ restaurant, delay = 0 }) => {
             )}
           </div>
           
-          <div className="p-5 flex flex-col flex-grow">
-            <h3 className="text-xl font-bold text-white mb-1 group-hover:text-primary-400 transition-colors">{restaurant.name}</h3>
-            <p className="text-gray-400 text-sm mb-4 truncate">{restaurant.cuisine.join(', ')}</p>
+          <div className="p-4 flex flex-col flex-grow">
+            <h3 className="text-lg font-bold text-white mb-1 group-hover:text-primary-400 transition-colors">{restaurant.name}</h3>
+            <p className="text-gray-400 text-xs mb-3 truncate">{restaurant.cuisine.join(', ')}</p>
             
-            <div className="flex items-center justify-between text-sm text-gray-300 mt-auto border-t border-white/10 pt-4">
+            <div className="flex items-center justify-between text-xs text-gray-300 mt-auto border-t border-white/10 pt-3">
               <div className="flex items-center gap-1">
                 <FiClock className="text-primary-500" />
                 <span>{restaurant.deliveryTime}</span>
@@ -73,8 +73,8 @@ const RestaurantCard = ({ restaurant, delay = 0 }) => {
             </div>
           </div>
           
-          <div className="absolute right-4 top-1/2 transform -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white opacity-0 group-hover:opacity-100 group-hover:translate-x-2 transition-all duration-300 z-20">
-            <FiChevronRight size={24} />
+          <div className="absolute right-4 top-1/2 transform -translate-y-1/2 w-8 h-8 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white opacity-0 group-hover:opacity-100 group-hover:translate-x-2 transition-all duration-300 z-20">
+            <FiChevronRight size={20} />
           </div>
         </div>
       </Link>

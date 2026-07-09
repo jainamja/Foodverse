@@ -21,7 +21,7 @@ exports.globalSearch = asyncHandler(async (req, res, next) => {
   const regex = new RegExp(q, 'i');
 
   // 1. Find matched foods to get restaurant IDs and food highlights
-  const foodQuery = { isAvailable: true, $or: [{ name: regex }, { category: regex }] };
+  const foodQuery = { isAvailable: true, name: regex };
   
   if (type === 'veg') foodQuery.foodType = 'veg';
   else if (type === 'egg') foodQuery.foodType = 'egg';
